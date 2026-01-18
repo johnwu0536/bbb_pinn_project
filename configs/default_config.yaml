@@ -1,0 +1,82 @@
+# BBB-PINN Default Configuration
+# ================================
+
+# Model Architecture
+model:
+  name: "BBB-PINN"
+  input_dim: 15
+  hidden_layers: [128, 256, 128]
+  output_dim: 1
+  activation: "swish"
+  dropout_rate: 0.2
+  use_batch_norm: true
+
+# Physics Parameters
+physics:
+  diffusion_coefficient: 1.0e-10  # m^2/s
+  convection_velocity: 1.0e-6     # m/s
+  bbb_thickness: 1.0e-6           # m
+  enable_physics_loss: true
+  physics_loss_weight: 0.1
+  boundary_loss_weight: 0.05
+
+# Training Parameters
+training:
+  batch_size: 64
+  epochs: 500
+  learning_rate: 0.001
+  weight_decay: 1.0e-5
+  scheduler:
+    type: "cosine"
+    T_max: 500
+    eta_min: 1.0e-6
+  early_stopping:
+    patience: 50
+    min_delta: 1.0e-6
+
+# Data Parameters
+data:
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  random_seed: 42
+  normalize: true
+  
+# Feature Columns
+features:
+  - "Size_nm"
+  - "Zeta_Potential_mV"
+  - "PEG_Density"
+  - "Ligand_Density"
+  - "Drug_Loading_pct"
+  - "PDI"
+  - "Surface_Charge"
+  - "Hydrophobicity_LogP"
+  - "Molecular_Weight_kDa"
+  - "LogP"
+  - "H_Bond_Donors"
+  - "H_Bond_Acceptors"
+  - "Polar_Surface_Area"
+  - "Rotatable_Bonds"
+  - "Core_Material_Encoded"
+
+# Target Column
+target: "BBB_Penetration"
+
+# Logging
+logging:
+  level: "INFO"
+  save_dir: "./logs"
+  tensorboard: true
+
+# Checkpoints
+checkpoints:
+  save_dir: "./checkpoints"
+  save_best: true
+  save_every: 50
+
+# Visualization
+visualization:
+  save_dir: "./figures"
+  dpi: 300
+  format: "png"
